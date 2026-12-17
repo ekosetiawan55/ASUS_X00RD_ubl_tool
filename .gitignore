@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+
+# Android build outputs and signing material
+offline-unlock/android/build/
+offline-unlock/android/build-exp/
+offline-unlock/android/*.idsig
+offline-unlock/android/debug.keystore
+*.keystore
+
+# Device/firmware artifacts (never commit)
+work-*/
+arsip-*/
+*.img
+*.mbn
+*.zip
+
+# Generated outputs
+signature.bin
+*.apk.idsig
