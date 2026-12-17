@@ -12,6 +12,9 @@ SELinux by design; see the limitations section in the packaged guide.
 
 ## Status dan batasan (baca dulu)
 
+- **Uji perangkat nyata baru dilakukan pada Zenfone Live L1 (MSM8917).**
+  Zenfone Live L2 (MSM8937) **belum diuji di perangkat**; dukungannya
+  berdasarkan analisis statis (library kedua varian terbukti identik).
 - Pembuatan signature dan verifikasi lokalnya **berhasil** dan telah
   diuji terhadap simulator persis dari perilaku `libunlock.so` asli.
 - Pemeriksaan signature oleh library asli di perangkat juga berhasil.

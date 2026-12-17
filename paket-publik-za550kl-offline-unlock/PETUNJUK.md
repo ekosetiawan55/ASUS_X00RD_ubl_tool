@@ -10,6 +10,13 @@ Panduan ini untuk pemilik perangkat **ASUS ZenFone Live ZA550KL**
 > Keberhasilan pada perangkat lain tidak dijamin — baca seluruh
 > peringatan dan batasan di bawah ini sebelum melanjutkan.
 
+> **Catatan varian yang teruji:** Pengujian perangkat fisik baru
+> dilakukan pada ASUS Zenfone Live **L1 (MSM8917)**. Perangkat ASUS
+> Zenfone Live **L2 (MSM8937) belum diuji** — dukungan varian
+> MSM8937 didasarkan pada kesamaan library dan firmware yang
+> teridentifikasi lewat analisis statis, bukan pengujian perangkat
+> nyata. Gunakan pada perangkat MSM8937 dengan kehati-hatian ekstra.
+
 ## Peringatan dan risiko
 
 - Membuka kunci bootloader bersifat **permanen**, dapat

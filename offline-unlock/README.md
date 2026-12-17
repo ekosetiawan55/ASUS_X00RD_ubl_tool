@@ -5,7 +5,9 @@ bootloader ZA550KL (MSM8917 dan MSM8937) tanpa koneksi internet,
 berdasarkan perilaku `libunlock.so` bawaan firmware perangkat.
 Kedua varian terdeteksi otomatis dari `ro.board.platform`;
 verifier kedua varian terbukti identik perilakunya, sehingga satu
-APK melayani kedua chipset.
+APK melayani kedua chipset. Pengujian perangkat fisik baru dilakukan
+pada varian MSM8917 (Zenfone Live L1); varian MSM8937 (Zenfone Live L2)
+belum diuji di perangkat.
 
 ## Berkas
 
