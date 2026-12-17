@@ -10,12 +10,12 @@ Panduan ini untuk pemilik perangkat **ASUS ZenFone Live ZA550KL**
 > Keberhasilan pada perangkat lain tidak dijamin — baca seluruh
 > peringatan dan batasan di bawah ini sebelum melanjutkan.
 
-> **Catatan varian yang teruji:** Pengujian perangkat fisik baru
-> dilakukan pada ASUS Zenfone Live **L1 (MSM8917)**. Perangkat ASUS
-> Zenfone Live **L2 (MSM8937) belum diuji** — dukungan varian
-> MSM8937 didasarkan pada kesamaan library dan firmware yang
-> teridentifikasi lewat analisis statis, bukan pengujian perangkat
-> nyata. Gunakan pada perangkat MSM8937 dengan kehati-hatian ekstra.
+> **Catatan varian yang teruji:** Pengujian perangkat fisik telah
+> dilakukan pada ASUS Zenfone Live **L1 (MSM8917)** dan **L2
+> (MSM8937)**. Pada unit L2, penguji melaporkan unlock berhasil
+> setelah menyelesaikan Langkah 5 melalui Termux pada perangkat
+> yang sudah di-root (17 Desember 2026). Keberhasilan tetap hanya
+> dinilai dari `Device unlocked: true` pada Langkah 6.
 
 ## Peringatan dan risiko
 
@@ -72,7 +72,10 @@ Yang **tidak** dilakukan aplikasi:
 - Komputer dengan `adb` dan `fastboot` terpasang, kabel USB.
 - **Backup selesai dan terverifikasi** (bagian berikutnya).
 - Untuk tahap penyelesaian: perangkat sudah dalam keadaan
-  rooted dari metode pilihan pemilik.
+  rooted dari metode pilihan pemilik, dan aplikasi **Termux**
+  sudah terpasang pada perangkat (dari sumber resmi, misalnya
+  F-Droid atau GitHub Termux — bukan APK modifikasi) untuk
+  menjalankan Langkah 5.
 
 ## Backup (wajib, sebelum langkah apa pun)
 
@@ -165,20 +168,31 @@ Catatan: tombol reboot di dalam aplikasi membutuhkan izin
 sistem dan akan gagal pada aplikasi biasa. Itu normal —
 lakukan reboot dari luar aplikasi (`adb reboot`).
 
-### 5. Selesaikan hanya bila perangkat sudah rooted
+### 5. Selesaikan hanya bila perangkat sudah rooted (via Termux)
 
-Hanya setelah log pada langkah 4 menunjukkan pemeriksaan
-signature lolos, dan hanya pada perangkat yang **sudah rooted
-oleh metode pemilik sendiri**:
+Hanya pada perangkat yang **sudah rooted oleh metode pemilik
+sendiri**, selesaikan sisa rantai dari dalam aplikasi **Termux**
+pada perangkat itu sendiri:
+
+1. Buka aplikasi Termux di perangkat. Bila Magisk meminta izin
+   root untuk Termux, izinkan.
+2. Jalankan persis perintah berikut **di dalam Termux**
+   (bukan dari komputer):
 
 ```bash
-adb shell su -c setprop sys.unlocked 1
-adb shell getprop sys.unlocked
+su -c setprop sys.unlocked 1
+getprop sys.unlocked
 ```
 
 Nilai yang terbaca harus `1`. Bila tetap kosong, konteks root
 perangkat Anda tidak berizin menyetel properti ini — berhenti
 di situ; jangan mencoba alat eskalasi lain dari panduan ini.
+
+> Catatan: tombol "Set prop sys.unlocked=1 (fallback)" di
+> aplikasi **tidak** memakai `su`, sehingga akan selalu gagal
+> (`exit=1`, nilai tetap kosong) walaupun perangkat sudah
+> rooted. Itu perilaku normal — penyelesaian yang berlaku
+> adalah perintah `su` melalui Termux di atas.
 
 ### 6. Verifikasi hasil (satu-satunya kriteria berhasil)
 
@@ -225,6 +239,7 @@ hasilnya tidak akan berubah hanya dengan mencoba ulang.
 | Library gagal dimuat (`couldn't find libunlock.so`) | Laporkan baris `OFFLINEUNL` apa adanya; pada firmware ini library dapat berada di `/system/fake-libs/` atau `/system/fake-libs64/` dan aplikasi sudah mencobanya |
 | `verify raw fail` / `memcmp … isn error` | Signature tidak cocok dengan ISN perangkat; buat ulang dari ISN yang benar |
 | `setProperty error!!!` pada stok | Hasil yang diharapkan tanpa root/izin; lihat batasan di atas |
+| Tombol setprop aplikasi `exit=1` walau sudah rooted | Normal — tombol aplikasi tidak memakai `su`; gunakan Langkah 5 via Termux (`su -c setprop sys.unlocked 1`) |
 | Tombol reboot aplikasi gagal | Normal; gunakan `adb reboot` |
 | `Device unlocked` tetap `false` | Belum berhasil; jangan menganggap langkah lain sebagai bukti keberhasilan |
 

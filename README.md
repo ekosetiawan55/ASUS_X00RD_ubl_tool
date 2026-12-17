@@ -12,16 +12,19 @@ SELinux by design; see the limitations section in the packaged guide.
 
 ## Status dan batasan (baca dulu)
 
-- **Uji perangkat nyata baru dilakukan pada Zenfone Live L1 (MSM8917).**
-  Zenfone Live L2 (MSM8937) **belum diuji di perangkat**; dukungannya
-  berdasarkan analisis statis (library kedua varian terbukti identik).
+- **Uji perangkat nyata telah dilakukan pada Zenfone Live L1 (MSM8917)
+  dan L2 (MSM8937).** Pada unit L2, penguji melaporkan unlock berhasil
+  setelah menyelesaikan langkah terakhir melalui **Termux** pada
+  perangkat yang sudah di-root (17 Desember 2026) — perangkat wajib
+  sudah rooted dan Termux terpasang untuk tahap penyelesaian itu.
 - Pembuatan signature dan verifikasi lokalnya **berhasil** dan telah
   diuji terhadap simulator persis dari perilaku `libunlock.so` asli.
 - Pemeriksaan signature oleh library asli di perangkat juga berhasil.
 - **Menyetel `sys.unlocked` pada perangkat stok tanpa root ditolak
   oleh sistem.** Keberhasilan akhir mensyaratkan konteks berizin
-  (perangkat yang sudah di-root oleh metode pemilik sendiri;
-  aplikasi ini tidak melakukan root).
+  (perangkat yang sudah di-root oleh metode pemilik sendiri,
+  diselesaikan via Termux di perangkat; aplikasi ini tidak
+  melakukan root dan tombol setprop bawaannya tidak memakai `su`).
 - Membuka kunci bootloader bersifat permanen, dapat membatalkan
   garansi, dan menghapus data internal. Cadangkan data sebelum apa pun.
 - Repository ini hanya berisi kode sumber, panduan, dan APK hasil
@@ -40,9 +43,10 @@ SELinux by design; see the limitations section in the packaged guide.
 
 Ikuti `paket-publik-za550kl-offline-unlock/PETUNJUK.md` — periksa
 checksum paket, cadangkan data, pasang APK, buat signature dari ISN
-perangkat, verifikasi lokal, lalu terapkan. Keberhasilan hanya
-dinilai dari `fastboot oem device-info` yang menunjukkan
-`Device unlocked: true`.
+perangkat, verifikasi lokal, lalu terapkan; pada perangkat yang
+sudah rooted, selesaikan melalui Termux di perangkat
+(`su -c setprop sys.unlocked 1`). Keberhasilan hanya dinilai dari
+`fastboot oem device-info` yang menunjukkan `Device unlocked: true`.
 
 ## Membangun dari kode sumber
 
